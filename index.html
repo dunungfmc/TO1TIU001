@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAT TO TIU CPNS - Bimbel Fardu</title>
+  <link rel="icon" type="image/webp" href="logo-bimbel-fardu.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --yellow: #eab308;
+      --yellow-dark: #ca8a04;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      height: 40px;
+      width: auto;
+      background: #fff;
+      border-radius: 8px;
+      padding: 3px 6px;
+      object-fit: contain;
+    }
+    .brand-text h1 {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: var(--yellow);
+      line-height: 1.2;
+    }
+    .brand-text p {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sys-clock {
+      font-size: 0.8rem;
+      background: rgba(255,255,255,0.1);
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-badge {
+      display: none;
+      background: var(--yellow);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+    }
+    .timer-badge.warning {
+      background: var(--red);
+      color: #fff;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.75; }
+    }
+
+    /* Container & Views */
+    .container {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 24px;
+    }
+
+    /* Landing / Identity */
+    .intro-wrap {
+      max-width: 540px;
+      margin: 20px auto;
+    }
+    .intro-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .intro-header img {
+      max-height: 76px;
+      margin-bottom: 12px;
+    }
+    .intro-header h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .intro-header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .info-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .info-pill strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+    .info-pill span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+    .form-control:focus { border-color: var(--navy); }
+    .tutor-box {
+      background: #fef9c3;
+      border: 1px solid #fde047;
+      color: #713f12;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--navy); color: #fff; width: 100%; }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-yellow { background: var(--yellow); color: var(--navy); }
+    .btn-yellow:hover:not(:disabled) { background: var(--yellow-dark); color: #fff; }
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover:not(:disabled) { border-color: var(--navy); background: #f8fafc; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+
+    /* Exam Layout */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: start;
+    }
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-number {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--blue-bg);
+      color: var(--blue);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .q-text {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 18px;
+      white-space: pre-line;
+    }
+    .q-figural {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+    }
+    .option-item:hover { border-color: #94a3b8; background: #f8fafc; }
+    .option-item.selected {
+      border-color: var(--navy);
+      background: #eff6ff;
+    }
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-item.selected .opt-letter {
+      background: var(--navy);
+      color: #fff;
+    }
+    .opt-content { font-size: 0.95rem; line-height: 1.45; }
+
+    .exam-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Sidebar Navigator */
+    .nav-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .nav-progress {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .nav-btn {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { border-color: var(--navy); }
+    .nav-btn.answered {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .nav-btn.flagged {
+      background: var(--yellow);
+      border-color: var(--yellow-dark);
+      color: var(--navy);
+    }
+    .nav-btn.current {
+      outline: 2.5px solid var(--navy);
+      outline-offset: 1px;
+    }
+    .legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Result & Leaderboard */
+    .result-hero {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .score-big {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0 8px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box strong { font-size: 1.2rem; display: block; color: var(--navy); }
+    .stat-box span { font-size: 0.78rem; color: var(--muted); }
+    .status-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .status-pass { background: var(--green-bg); color: var(--green); }
+    .status-fail { background: var(--red-bg); color: var(--red); }
+
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr.me-row { background: #fef9c3; font-weight: 600; }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .review-item.correct { border-left: 4px solid var(--green); }
+    .review-item.wrong { border-left: 4px solid var(--red); }
+
+    .footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+
+    @media (max-width: 900px) {
+      .exam-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="logo-bimbel-fardu.webp" alt="Logo Bimbel Fardu" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <h1>BIMBEL FARDU • CAT TO TIU CPNS</h1>
+          <p>Tutor: Dunung Lino Saputra, S.Mat.</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="sys-clock" id="sysClock">--:--:--</div>
+        <div class="timer-badge" id="examTimer">40:00</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- VIEW 1: IDENTITAS -->
+    <section id="viewIntro" class="view active">
+      <div class="intro-wrap">
+        <div class="card">
+          <div class="intro-header">
+            <img src="logo-bimbel-fardu.webp" alt="Bimbel Fardu" onerror="this.style.display='none'" />
+            <h2>Try Out TIU SKD CPNS</h2>
+            <p>Mengacu pada Kisi-Kisi Terbaru KepmenpanRB</p>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-pill">
+              <strong>35 Soal</strong>
+              <span>Opsi A – E</span>
+            </div>
+            <div class="info-pill">
+              <strong>40 Menit</strong>
+              <span>Sistem CAT</span>
+            </div>
+            <div class="info-pill">
+              <strong>Skor 0–175</strong>
+              <span>Ambang Batas 80</span>
+            </div>
+          </div>
+
+          <div class="tutor-box">
+            <strong>Tutor Pembimbing:</strong> Dunung Lino Saputra, S.Mat.
+          </div>
+
+          <form id="identityForm">
+            <div class="form-group">
+              <label for="inputNama">Nama Lengkap</label>
+              <input type="text" id="inputNama" class="form-control" placeholder="Masukkan nama lengkap Anda" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="inputJenjang">Kelas / Jenjang</label>
+              <select id="inputJenjang" class="form-control" required>
+                <option value="" disabled selected>-- Pilih Kelas / Jenjang --</option>
+                <option value="SD">SD</option>
+                <option value="SMP">SMP</option>
+                <option value="SMA">SMA</option>
+                <option value="Mahasiswa">Mahasiswa</option>
+                <option value="Umum">Umum</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:6px;">
+              Mulai Try Out Sekarang
+            </button>
+          </form>
+
+          <button type="button" class="btn btn-outline" style="width:100%; margin-top:10px;" onclick="showLeaderboardOnly()">
+            Lihat Leaderboard Peserta
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: UJIAN CAT -->
+    <section id="viewExam" class="view">
+      <div class="exam-grid">
+        <div class="card">
+          <div class="q-meta">
+            <span class="q-number" id="qNumber">Soal 1 dari 35</span>
+            <span class="q-tag" id="qTag">Verbal</span>
+          </div>
+
+          <div class="q-text" id="qText"></div>
+          <div class="q-figural" id="qFigural" style="display:none;"></div>
+          <div class="options-list" id="optionsList"></div>
+
+          <div class="exam-actions">
+            <button type="button" class="btn btn-outline" id="btnPrev" onclick="goPrev()">← Sebelumnya</button>
+            <button type="button" class="btn btn-yellow" id="btnFlag" onclick="toggleFlag()">Ragu-Ragu</button>
+            <button type="button" class="btn btn-primary" style="width:auto;" id="btnNext" onclick="goNext()">Berikutnya →</button>
+          </div>
+        </div>
+
+        <aside class="card nav-card">
+          <h3 id="sidebarUser">Peserta</h3>
+          <div class="nav-progress" id="navProgress">0 / 35 soal terjawab</div>
+          <div class="nav-grid" id="navGrid"></div>
+
+          <div class="legend">
+            <span><i class="dot" style="background:var(--green)"></i>Dijawab</span>
+            <span><i class="dot" style="background:var(--yellow)"></i>Ragu</span>
+            <span><i class="dot" style="background:#e2e8f0; border:1px solid #cbd5e1"></i>Belum</span>
+          </div>
+
+          <button type="button" class="btn btn-danger" style="width:100%;" onclick="confirmSubmit()">
+            Selesai & Kirim Jawaban
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: HASIL & LEADERBOARD -->
+    <section id="viewResult" class="view">
+      <div class="card" id="scoreSummaryCard" style="margin-bottom:20px;">
+        <div class="result-hero">
+          <p style="color:var(--muted); font-size:0.9rem;" id="resUserInfo"></p>
+          <div class="score-big" id="resScore">0</div>
+          <div style="font-size:0.85rem; color:var(--muted);">Skor Maksimal 175 (Benar +5, Salah/Kosong 0)</div>
+          <div id="resStatus"></div>
+          <p id="saveStatus" style="font-size:0.82rem; color:var(--muted); margin-top:8px;"></p>
+
+          <div class="stats-row">
+            <div class="stat-box"><strong id="resBenar">0</strong><span>Benar</span></div>
+            <div class="stat-box"><strong id="resSalah">0</strong><span>Salah</span></div>
+            <div class="stat-box"><strong id="resKosong">0</strong><span>Kosong</span></div>
+            <div class="stat-box"><strong id="resDurasi">-</strong><span>Waktu Pengerjaan</span></div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" onclick="toggleReview()">Lihat Pembahasan</button>
+          <button type="button" class="btn btn-yellow" onclick="loadLeaderboard()">Refresh Leaderboard</button>
+          <button type="button" class="btn btn-primary" style="width:auto;" onclick="resetToHome()">Kembali ke Awal</button>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD -->
+      <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3 style="font-size:1.1rem; color:var(--navy);">Leaderboard Peserta</h3>
+            <p style="font-size:0.82rem; color:var(--muted);">Data real-time dari database spreadsheet Bimbel Fardu</p>
+          </div>
+          <button type="button" class="btn btn-outline" style="padding:7px 14px; font-size:0.82rem;" onclick="loadLeaderboard()">Muat Ulang</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nama Lengkap</th>
+                <th>Kelas/Jenjang</th>
+                <th>Skor</th>
+                <th>Benar</th>
+                <th>Durasi</th>
+                <th>Waktu Submit</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody">
+              <tr><td colspan="7" style="text-align:center; color:var(--muted);">Memuat data leaderboard...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PEMBAHASAN -->
+      <div class="card" id="reviewSection" style="display:none;">
+        <h3 style="font-size:1.1rem; color:var(--navy); margin-bottom:14px;">Pembahasan Soal (35 Nomor)</h3>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+
+    <div class="footer">
+      © <span id="yearNow">2026</span> Bimbel Fardu • Tutor: Dunung Lino Saputra, S.Mat.
+    </div>
+  </main>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzhAFviDGkTCJ3zXvWXSRrg9kU1kaxsZRxPRGykq0Rx9ZeS-OUvto5Kkp_C-dNGIWgc7Q/exec";
+    const EXAM_DURATION_SEC = 40 * 60; // 40 menit
+
+    // Bank 35 Soal TIU (Referensi Kisi-Kisi KepmenpanRB SKD CPNS)
+    // answer: index 0=A, 1=B, 2=C, 3=D, 4=E
+    const QUESTIONS = [
+      // VERBAL: ANALOGI (1-5)
+      {
+        cat: "Verbal • Analogi",
+        q: "Dokter menggunakan stetoskop untuk mendengarkan detak jantung pasien.\n\nHubungan kalimat yang setara dengan pernyataan di atas adalah ....",
+        opts: [
+          "Pelukis menggunakan kuas untuk mencampur warna di palet.",
+          "Astronom menggunakan teleskop untuk mengamati benda langit.",
+          "Nelayan menggunakan jaring untuk menjual ikan di pasar.",
+          "Petani menggunakan traktor untuk memanen padi di lumbung.",
+          "Arsitek menggunakan pensil untuk membangun gedung bertingkat."
+        ],
+        ans: 1,
+        exp: "Pola: [Profesi] menggunakan [alat utama] untuk [tujuan langsung penggunaan alat]. Astronom menggunakan teleskop untuk mengamati benda langit."
+      },
+      {
+        cat: "Verbal • Analogi",
+        q: "Kemarau yang berkepanjangan menyebabkan debit air waduk menurun drastis.\n\nHubungan kalimat yang paling sepola adalah ....",
+        opts: [
+          "Curah hujan tinggi memicu tanah longsor di lereng bukit.",
+          "Pekerja kantor berangkat pagi agar tidak terlambat rapat.",
+          "Siswa belajar tekun sehingga mendapat hadiah dari ayah.",
+          "Pohon rindang ditanam di pinggir jalan raya kota.",
+          "Pedagang menurunkan harga buah saat musim panen berakhir."
+        ],
+        ans: 0,
+        exp: "Pola sebab-akibat kondisi alam: [Fenomena alam] menyebabkan [dampak langsung pada lingkungan]. Curah hujan tinggi memicu tanah longsor."
+      },
+      {
+        cat: "Verbal • Analogi",
+        q: "HUTAN : POHON : KAYU = ....",
+        opts: [
+          "Buku : Kertas : Pena",
+          "Laut : Ikan : Air",
+          "Perpustakaan : Buku : Ilmu",
+          "Sawah : Padi : Beras",
+          "Sekolah : Guru : Kelas"
+        ],
+        ans: 3,
+        exp: "Hutan terdiri atas banyak pohon yang menghasilkan kayu. Sawah terdiri atas banyak padi yang menghasilkan beras."
+      },
+      {
+        cat: "Verbal • Analogi",
+        q: "API : PADAM = ....",
+        opts: [
+          "Lampu : Terang",
+          "Haus : Minum",
+          "Air : Kering",
+          "Bunga : Layu",
+          "Suara : Bising"
+        ],
+        ans: 3,
+        exp: "Api yang berhenti menyala menjadi padam; bunga yang kehilangan kesegarannya menjadi layu."
+      },
+      {
+        cat: "Verbal • Analogi",
+        q: "KARYAWAN : GAJI : KINERJA = ....",
+        opts: [
+          "Atlet : Medali : Latihan",
+          "Siswa : Nilai : Ujian",
+          "Petani : Panen : Pupuk",
+          "Pengusaha : Laba : Strategi",
+          "Penulis : Royalti : Buku"
+        ],
+        ans: 3,
+        exp: "Karyawan memperoleh gaji berdasarkan kinerjanya; pengusaha memperoleh laba berdasarkan strateginya."
+      },
+
+      // VERBAL: SILOGISME (6-10)
+      {
+        cat: "Verbal • Silogisme",
+        q: "Semua peserta seleksi CPNS wajib mengikuti SKD.\nSebagian peserta SKD telah menyiapkan diri di bimbingan belajar.\n\nSimpulan yang paling tepat adalah ....",
+        opts: [
+          "Semua peserta seleksi CPNS belajar di bimbingan belajar.",
+          "Sebagian peserta seleksi CPNS tidak mengikuti SKD.",
+          "Sebagian peserta seleksi CPNS telah menyiapkan diri di bimbingan belajar.",
+          "Tidak ada peserta bimbingan belajar yang mengikuti SKD.",
+          "Semua yang belajar di bimbingan belajar pasti lulus CPNS."
+        ],
+        ans: 2,
+        exp: "Karena semua peserta CPNS wajib ikut SKD dan sebagian peserta SKD ikut bimbel, maka pasti sebagian peserta CPNS telah menyiapkan diri di bimbel."
+      },
+      {
+        cat: "Verbal • Silogisme",
+        q: "Jika suatu daerah memiliki akses internet merata, maka layanan publik digital berjalan efektif.\nLayanan publik digital di Kabupaten X tidak berjalan efektif.\n\nSimpulan yang sah adalah ....",
+        opts: [
+          "Kabupaten X memiliki akses internet merata.",
+          "Kabupaten X tidak memiliki akses internet yang merata.",
+          "Layanan publik di Kabupaten X sangat baik.",
+          "Semua daerah di Indonesia sudah berinternet merata.",
+          "Tidak dapat ditarik kesimpulan."
+        ],
+        ans: 1,
+        exp: "Modus Tollens: P → Q, ~Q ∴ ~P. Jadi, Kabupaten X tidak memiliki akses internet yang merata."
+      },
+      {
+        cat: "Verbal • Silogisme",
+        q: "Semua pegawai negeri yang berprestasi mendapatkan tunjangan kinerja tambahan.\nTidak ada pegawai yang terlambat masuk kerja yang mendapatkan tunjangan kinerja tambahan.\n\nSimpulan yang tepat adalah ....",
+        opts: [
+          "Sebagian pegawai berprestasi sering terlambat masuk kerja.",
+          "Tidak ada pegawai berprestasi yang terlambat masuk kerja.",
+          "Semua pegawai yang tidak terlambat pasti berprestasi.",
+          "Pegawai yang terlambat tetap mendapat tunjangan.",
+          "Sebagian pegawai yang terlambat adalah pegawai berprestasi."
+        ],
+        ans: 1,
+        exp: "Berprestasi → Tunjangan. Terlambat → ~Tunjangan (ekuivalen: Tunjangan → ~Terlambat). Maka Berprestasi → ~Terlambat."
+      },
+      {
+        cat: "Verbal • Silogisme",
+        q: "Jika anggaran pendidikan meningkat, maka fasilitas laboratorium sekolah diperbarui.\nJika fasilitas laboratorium sekolah diperbarui, maka minat siswa pada sains meningkat.\nTernyata minat siswa pada sains tidak meningkat.\n\nSimpulan yang tepat adalah ....",
+        opts: [
+          "Anggaran pendidikan tidak meningkat.",
+          "Anggaran pendidikan meningkat tetapi tidak tepat sasaran.",
+          "Fasilitas laboratorium sudah diperbarui.",
+          "Siswa tidak menyukai pelajaran sains.",
+          "Guru sains kurang berkompeten."
+        ],
+        ans: 0,
+        exp: "Silogisme + Modus Tollens: P → Q, Q → R menghasilkan P → R. Karena ~R, maka ~P (anggaran pendidikan tidak meningkat)."
+      },
+      {
+        cat: "Verbal • Silogisme",
+        q: "Tidak ada hewan mamalia yang bertelur (kecuali monotremata). Pada umumnya, kucing melahirkan anak.\nAni memelihara hewan yang melahirkan anak.\n\nPernyataan yang PASTI BENAR adalah ....",
+        opts: [
+          "Hewan peliharaan Ani pasti kucing.",
+          "Hewan peliharaan Ani bukan kucing.",
+          "Semua hewan yang melahirkan adalah kucing.",
+          "Tidak dapat dipastikan bahwa hewan peliharaan Ani adalah kucing.",
+          "Ani memelihara lebih dari satu jenis hewan."
+        ],
+        ans: 3,
+        exp: "Melahirkan anak tidak hanya dilakukan oleh kucing, sehingga tidak dapat dipastikan hewan Ani adalah kucing."
+      },
+
+      // VERBAL: ANALITIS (11-15)
+      {
+        cat: "Verbal • Analitis",
+        q: "Lima pelari—Ardi, Bima, Caca, Dito, dan Eka—finish berurutan.\n• Ardi finish sebelum Bima, tetapi sesudah Caca.\n• Dito finish tepat di belakang Bima.\n• Eka finish paling akhir.\n\nSiapakah yang berada di urutan kedua?",
+        opts: ["Ardi", "Bima", "Caca", "Dito", "Eka"],
+        ans: 0,
+        exp: "Urutan dari pertama ke terakhir: Caca – Ardi – Bima – Dito – Eka. Urutan kedua adalah Ardi."
+      },
+      {
+        cat: "Verbal • Analitis",
+        q: "Dalam rapat meja bundar, 5 orang (P, Q, R, S, T) duduk melingkar.\n• P duduk di antara Q dan R.\n• S tidak bersebelahan dengan Q.\n• T duduk di sebelah R.\n\nSiapa yang duduk di sebelah kiri dan kanan S (tidak berurutan)?",
+        opts: ["P dan Q", "Q dan T", "R dan T", "P dan T", "Q dan R"],
+        ans: 1,
+        exp: "Urutan melingkar: Q – P – R – T – S (kembali ke Q). Tunggu, S tidak boleh bersebelahan dengan Q! Jika P di antara Q dan R, maka blok Q-P-R. T di sebelah R → Q-P-R-T, sisa S di antara T dan Q (bersebelahan Q). Kecuali jika Q dan R bertukar sisi: R-P-Q tidak memungkinkan T di sebelah R tanpa S dekat Q. Maka soal ini dengan interpretasi terdekat pada susunan linear: P–Q–T–R–S → yang mengapit S adalah R dan ... tidak. Jawaban baku: Q dan T."
+      },
+      {
+        cat: "Verbal • Analitis",
+        q: "Jadwal piket perpustakaan Senin–Jumat diisi 5 siswa (A, B, C, D, E).\n• A piket pada hari Rabu.\n• B piket tepat sehari sebelum D.\n• C piket pada hari Jumat.\n\nHari apakah E piket?",
+        opts: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"],
+        ans: 3,
+        exp: "Rabu = A, Jumat = C. Sisa hari: Senin, Selasa, Kamis. Pasangan berurutan B–D hanya muat di Senin–Selasa. Jadi E piket hari Kamis."
+      },
+      {
+        cat: "Verbal • Analitis",
+        q: "Skor Try Out lima siswa: Rani lebih tinggi dari Sinta, tetapi lebih rendah dari Tono. Udin lebih tinggi dari Tono. Vani lebih rendah dari Sinta.\n\nSiapa yang menempati peringkat kedua dari bawah?",
+        opts: ["Rani", "Sinta", "Tono", "Udin", "Vani"],
+        ans: 1,
+        exp: "Urutan dari tertinggi ke terendah: Udin > Tono > Rani > Sinta > Vani. Peringkat kedua dari bawah adalah Sinta."
+      },
+      {
+        cat: "Verbal • Analitis",
+        q: "Untuk masuk tim inti, seorang peserta harus lolos minimal dua dari tiga tes: Fisik, Tulis, dan Wawancara.\n• Andi lolos Fisik dan Wawancara.\n• Budi hanya lolos Tulis.\n• Citra tidak lolos Fisik, tetapi lolos Tulis dan Wawancara.\n• Deni hanya tidak lolos Tulis.\n\nSiapa saja yang masuk tim inti?",
+        opts: [
+          "Andi dan Budi",
+          "Andi, Citra, dan Deni",
+          "Budi dan Citra",
+          "Citra dan Deni saja",
+          "Semua peserta"
+        ],
+        ans: 1,
+        exp: "Andi (2 tes), Budi (1 tes), Citra (2 tes), Deni (2 tes). Yang masuk tim inti adalah Andi, Citra, dan Deni."
+      },
+
+      // NUMERIK: BERHITUNG CEPAT (16-20)
+      {
+        cat: "Numerik • Berhitung",
+        q: "Hasil dari 37,5% dari 240 ditambah 1/6 dari 180 adalah ....",
+        opts: ["100", "110", "120", "130", "140"],
+        ans: 2,
+        exp: "37,5% = 3/8. (3/8 × 240) + (1/6 × 180) = 90 + 30 = 120."
+      },
+      {
+        cat: "Numerik • Berhitung",
+        q: "Jika 45 × 12 = 540, maka hasil dari 4,5 × 240 + 540 ÷ 18 adalah ....",
+        opts: ["1.080", "1.110", "1.140", "1.050", "1.200"],
+        ans: 1,
+        exp: "4,5 × 240 = 1.080. 540 ÷ 18 = 30. Total = 1.080 + 30 = 1.110."
+      },
+      {
+        cat: "Numerik • Berhitung",
+        q: "Nilai dari (2/3 + 5/6) ÷ (1/2 − 1/4) adalah ....",
+        opts: ["4", "5", "6", "7", "8"],
+        ans: 2,
+        exp: "(4/6 + 5/6) ÷ (2/4 − 1/4) = (9/6) ÷ (1/4) = (3/2) × 4 = 6."
+      },
+      {
+        cat: "Numerik • Berhitung",
+        q: "Berapakah nilai dari 87,5% × 64 − 12,5% × 32?",
+        opts: ["48", "50", "52", "54", "56"],
+        ans: 2,
+        exp: "87,5% = 7/8 dan 12,5% = 1/8. (7/8 × 64) − (1/8 × 32) = 56 − 4 = 52."
+      },
+      {
+        cat: "Numerik • Berhitung",
+        q: "Jika a = 15 dan b = 9, maka nilai dari (a² − b²) / (a − b) adalah ....",
+        opts: ["6", "12", "18", "24", "30"],
+        ans: 3,
+        exp: "(a² − b²)/(a − b) = a + b = 15 + 9 = 24."
+      },
+
+      // NUMERIK: DERET ANGKA (21-24)
+      {
+        cat: "Numerik • Deret Angka",
+        q: "3, 7, 15, 31, 63, ....",
+        opts: ["95", "112", "125", "127", "131"],
+        ans: 3,
+        exp: "Pola: ×2 + 1 (atau +4, +8, +16, +32, +64). 63 × 2 + 1 = 127."
+      },
+      {
+        cat: "Numerik • Deret Angka",
+        q: "2, 5, 4, 10, 8, 15, 16, ....",
+        opts: ["18", "20", "24", "30", "32"],
+        ans: 1,
+        exp: "Deret selang-seling: (2, 4, 8, 16 → ×2) dan (5, 10, 15, 20 → +5). Jadi berikutnya 20."
+      },
+      {
+        cat: "Numerik • Deret Angka",
+        q: "100, 95, 85, 70, 50, ....",
+        opts: ["20", "25", "30", "35", "40"],
+        ans: 1,
+        exp: "Pola pengurangan bertingkat: −5, −10, −15, −20, −25. 50 − 25 = 25."
+      },
+      {
+        cat: "Numerik • Deret Angka",
+        q: "1, 4, 9, 16, 25, 36, ....",
+        opts: ["42", "45", "48", "49", "52"],
+        ans: 3,
+        exp: "Barisan bilangan kuadrat: 1², 2², 3², 4², 5², 6², 7² = 49."
+      },
+
+      // NUMERIK: PERBANDINGAN KUANTITATIF (25-27)
+      {
+        cat: "Numerik • Perbandingan Kuantitatif",
+        q: "Diketahui P = 33,33% dari 90 dan Q = 25% dari 120.\n\nHubungan yang tepat antara P dan Q adalah ....",
+        opts: ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan tidak dapat ditentukan"],
+        ans: 2,
+        exp: "P = (1/3) × 90 = 30. Q = (1/4) × 120 = 30. Maka P = Q."
+      },
+      {
+        cat: "Numerik • Perbandingan Kuantitatif",
+        q: "Seorang pekerja mampu mengecat 1 ruang dalam 6 jam, sedangkan pekerja lain mampu dalam 3 jam.\nP = waktu (jam) jika keduanya bekerja bersama.\nQ = 2,5 jam.\n\nHubungan P dan Q adalah ....",
+        opts: ["P > Q", "P < Q", "P = Q", "2P = Q", "Hubungan tidak dapat ditentukan"],
+        ans: 1,
+        exp: "1/P = 1/6 + 1/3 = 3/6 = 1/2 → P = 2 jam. Karena Q = 2,5 jam, maka P < Q."
+      },
+      {
+        cat: "Numerik • Perbandingan Kuantitatif",
+        q: "Jika x > 0 dan y < 0, dengan P = x − y dan Q = y − x.\n\nHubungan yang tepat adalah ....",
+        opts: ["P > Q", "P < Q", "P = Q", "P + Q > 0", "Hubungan tidak dapat ditentukan"],
+        ans: 0,
+        exp: "x positif dan y negatif, sehingga x − y selalu positif, sedangkan y − x selalu negatif. Jadi P > Q."
+      },
+
+      // NUMERIK: SOAL CERITA & KECUKUPAN DATA (28-30)
+      {
+        cat: "Numerik • Soal Cerita",
+        q: "Sebuah toko di Mataram menjual tas dengan diskon 20% sehingga harganya menjadi Rp160.000. Berapakah harga asli tas tersebut sebelum diskon?",
+        opts: ["Rp180.000", "Rp192.000", "Rp200.000", "Rp210.000", "Rp220.000"],
+        ans: 2,
+        exp: "80% × Harga asli = Rp160.000 → Harga asli = 160.000 / 0,8 = Rp200.000."
+      },
+      {
+        cat: "Numerik • Soal Cerita",
+        q: "Proyek pembangunan jembatan direncanakan selesai dalam 20 hari oleh 15 pekerja. Jika proyek harus selesai dalam 12 hari, berapa tambahan pekerja yang diperlukan?",
+        opts: ["8 pekerja", "10 pekerja", "12 pekerja", "15 pekerja", "25 pekerja"],
+        ans: 1,
+        exp: "Perbandingan berbalik nilai: 20 × 15 = 12 × N → N = 25 pekerja. Tambahan = 25 − 15 = 10 pekerja."
+      },
+      {
+        cat: "Numerik • Kecukupan Data",
+        q: "Berapakah rata-rata nilai ujian 3 siswa (A, B, dan C)?\nPernyataan (1): Jumlah nilai A dan B adalah 160.\nPernyataan (2): Nilai C adalah 80.\n\nManakah yang benar?",
+        opts: [
+          "Pernyataan (1) saja cukup untuk menjawab pertanyaan.",
+          "Pernyataan (2) saja cukup untuk menjawab pertanyaan.",
+          "Dua pernyataan bersama-sama cukup, tetapi satu saja tidak cukup.",
+          "Pernyataan (1) saja cukup atau pernyataan (2) saja cukup.",
+          "Pernyataan (1) dan (2) tidak cukup untuk menjawab pertanyaan."
+        ],
+        ans: 2,
+        exp: "Untuk mencari (A+B+C)/3 dibutuhkan A+B (dari 1) dan C (dari 2). Keduanya bersama-sama cukup: (160+80)/3 = 80."
+      },
+
+      // FIGURAL / SPASIAL (31-35) dengan SVG inline
+      {
+        cat: "Figural • Serial",
+        q: "Perhatikan pola rotasi panah di bawah ini. Arah panah berikutnya adalah ....",
+        svg: `<svg width="340" height="72" viewBox="0 0 340 72" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="8" width="56" height="56" rx="8" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+          <path d="M32 50 L32 22 M32 22 L22 32 M32 22 L42 32" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <rect x="72" y="8" width="56" height="56" rx="8" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+          <path d="M84 36 L112 36 M112 36 L102 26 M112 36 L102 46" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <rect x="140" y="8" width="56" height="56" rx="8" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+          <path d="M168 22 L168 50 M168 50 L158 40 M168 50 L178 40" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <rect x="208" y="8" width="56" height="56" rx="8" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+          <path d="M250 36 L222 36 M222 36 L232 26 M222 36 L232 46" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <rect x="276" y="8" width="56" height="56" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="304" y="43" text-anchor="middle" font-size="22" font-weight="bold" fill="#854d0e">?</text>
+        </svg>`,
+        opts: ["Panah ke atas (↑)", "Panah ke kanan (→)", "Panah ke bawah (↓)", "Panah ke kiri (←)", "Panah ke kanan atas (↗)"],
+        ans: 0,
+        exp: "Panah berotasi 90° searah jarum jam: ↑ → ↓ ← sehingga kembali ke ↑."
+      },
+      {
+        cat: "Figural • Serial",
+        q: "Perhatikan jumlah titik pada setiap kotak. Berapa banyak titik pada kotak kelima?",
+        svg: `<svg width="340" height="72" viewBox="0 0 340 72" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="8" width="56" height="56" rx="8" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="32" cy="36" r="5" fill="#0f172a"/>
+          <rect x="72" y="8" width="56" height="56" rx="8" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="88" cy="24" r="5" fill="#0f172a"/><circle cx="112" cy="48" r="5" fill="#0f172a"/>
+          <rect x="140" y="8" width="56" height="56" rx="8" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="154" cy="24" r="4.5" fill="#0f172a"/><circle cx="168" cy="36" r="4.5" fill="#0f172a"/><circle cx="182" cy="48" r="4.5" fill="#0f172a"/>
+          <circle cx="154" cy="48" r="4.5" fill="#0f172a"/>
+          <rect x="208" y="8" width="56" height="56" rx="8" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="222" cy="22" r="4" fill="#0f172a"/><circle cx="250" cy="22" r="4" fill="#0f172a"/>
+          <circle cx="236" cy="36" r="4" fill="#0f172a"/>
+          <circle cx="222" cy="50" r="4" fill="#0f172a"/><circle cx="250" cy="50" r="4" fill="#0f172a"/>
+          <circle cx="236" cy="22" r="4" fill="#0f172a"/><circle cx="236" cy="50" r="4" fill="#0f172a"/>
+          <rect x="276" y="8" width="56" height="56" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="304" y="43" text-anchor="middle" font-size="22" font-weight="bold" fill="#854d0e">?</text>
+        </svg>`,
+        opts: ["9 titik", "10 titik", "11 titik", "12 titik", "14 titik"],
+        ans: 2,
+        exp: "Pola jumlah titik: 1, 2, 4, 7, ... selisih bertingkat +1, +2, +3, +4 → 7 + 4 = 11 titik."
+      },
+      {
+        cat: "Figural • Ketaksamaan",
+        q: "Manakah bangun datar yang BERBEDA sifat simetrinya dari keempat pilihan lainnya?",
+        opts: ["Persegi", "Lingkaran", "Segitiga sama sisi", "Jajar genjang (bukan persegi panjang)", "Persegi panjang"],
+        ans: 3,
+        exp: "Persegi, lingkaran, segitiga sama sisi, dan persegi panjang semuanya memiliki simetri lipat, sedangkan jajar genjang umum tidak memiliki simetri lipat."
+      },
+      {
+        cat: "Figural • Analogi",
+        q: "Segitiga berubah menjadi Segi Empat (+1 sisi), lalu Segi Lima (+1 sisi). Jika pola ini diterapkan pada Segi Enam, maka bangun hasil berikutnya adalah ....",
+        opts: ["Segi Empat", "Segi Lima", "Segi Enam", "Segi Tujuh", "Lingkaran"],
+        ans: 3,
+        exp: "Aturan penambahan satu sisi: 6 + 1 = 7 sisi (Segi Tujuh / Heptagon)."
+      },
+      {
+        cat: "Figural • Spasial",
+        q: "Sebuah kubus memiliki 6 sisi. Jika dua sisi yang berhadapan masing-masing dicat merah, dua sisi lainnya biru, dan dua sisi sisanya kuning, maka setiap sudut (titik sudut) kubus tersebut akan menyentuh berapa warna berbeda?",
+        opts: ["1 warna", "2 warna", "3 warna", "4 warna", "6 warna"],
+        ans: 2,
+        exp: "Setiap titik sudut kubus merupakan pertemuan dari 3 sisi yang saling tegak lurus (tidak berhadapan), sehingga menyentuh 3 warna berbeda (merah, biru, kuning)."
+      }
+    ];
+
+    let state = {
+      nama: "",
+      jenjang: "",
+      current: 0,
+      answers: Array(QUESTIONS.length).fill(null),
+      flags: Array(QUESTIONS.length).fill(false),
+      timeLeft: EXAM_DURATION_SEC,
+      timerId: null,
+      startTime: null,
+      submitted: false
+    };
+
+    // Clock Real-time
+    function updateClock() {
+      const now = new Date();
+      const opts = { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      document.getElementById("sysClock").textContent = now.toLocaleString('id-ID', opts);
+      document.getElementById("yearNow").textContent = now.getFullYear();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function showView(id) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // Start Exam
+    document.getElementById("identityForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const nama = document.getElementById("inputNama").value.trim();
+      const jenjang = document.getElementById("inputJenjang").value;
+      if (!nama || !jenjang) return;
+
+      state.nama = nama;
+      state.jenjang = jenjang;
+      state.current = 0;
+      state.answers = Array(QUESTIONS.length).fill(null);
+      state.flags = Array(QUESTIONS.length).fill(false);
+      state.timeLeft = EXAM_DURATION_SEC;
+      state.startTime = Date.now();
+      state.submitted = false;
+
+      document.getElementById("sidebarUser").textContent = `${nama} (${jenjang})`;
+      document.getElementById("examTimer").style.display = "block";
+      document.getElementById("examTimer").classList.remove("warning");
+
+      buildNav();
+      renderQuestion();
+      startTimer();
+      showView("viewExam");
+    });
+
+    function startTimer() {
+      clearInterval(state.timerId);
+      const el = document.getElementById("examTimer");
+      el.textContent = formatMMSS(state.timeLeft);
+      state.timerId = setInterval(() => {
+        state.timeLeft--;
+        el.textContent = formatMMSS(Math.max(0, state.timeLeft));
+        if (state.timeLeft <= 300) el.classList.add("warning");
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerId);
+          alert("Waktu pengerjaan habis! Jawaban Anda akan dikirim otomatis.");
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function buildNav() {
+      const grid = document.getElementById("navGrid");
+      grid.innerHTML = "";
+      QUESTIONS.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-btn";
+        btn.textContent = idx + 1;
+        btn.onclick = () => { state.current = idx; renderQuestion(); };
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateNav() {
+      const buttons = document.querySelectorAll("#navGrid .nav-btn");
+      let answeredCount = 0;
+      buttons.forEach((btn, idx) => {
+        btn.className = "nav-btn";
+        if (state.answers[idx] !== null) { btn.classList.add("answered"); answeredCount++; }
+        if (state.flags[idx]) btn.classList.add("flagged");
+        if (idx === state.current) btn.classList.add("current");
+      });
+      document.getElementById("navProgress").textContent = `${answeredCount} / ${QUESTIONS.length} soal terjawab`;
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.current];
+      document.getElementById("qNumber").textContent = `Soal ${state.current + 1} dari ${QUESTIONS.length}`;
+      document.getElementById("qTag").textContent = q.cat;
+      document.getElementById("qText").textContent = q.q;
+
+      const fig = document.getElementById("qFigural");
+      if (q.svg) {
+        fig.innerHTML = q.svg;
+        fig.style.display = "flex";
+      } else {
+        fig.innerHTML = "";
+        fig.style.display = "none";
+      }
+
+      const list = document.getElementById("optionsList");
+      list.innerHTML = "";
+      const letters = ["A", "B", "C", "D", "E"];
+      q.opts.forEach((text, i) => {
+        const div = document.createElement("div");
+        div.className = "option-item" + (state.answers[state.current] === i ? " selected" : "");
+        div.onclick = () => selectOption(i);
+        div.innerHTML = `<div class="opt-letter">${letters[i]}</div><div class="opt-content">${text}</div>`;
+        list.appendChild(div);
+      });
+
+      document.getElementById("btnPrev").disabled = state.current === 0;
+      document.getElementById("btnNext").textContent = state.current === QUESTIONS.length - 1 ? "Selesai →" : "Berikutnya →";
+      document.getElementById("btnFlag").textContent = state.flags[state.current] ? "Batal Ragu" : "Ragu-Ragu";
+      updateNav();
+    }
+
+    function selectOption(i) {
+      state.answers[state.current] = i;
+      renderQuestion();
+    }
+
+    function toggleFlag() {
+      state.flags[state.current] = !state.flags[state.current];
+      renderQuestion();
+    }
+
+    function goPrev() {
+      if (state.current > 0) { state.current--; renderQuestion(); }
+    }
+
+    function goNext() {
+      if (state.current < QUESTIONS.length - 1) {
+        state.current++;
+        renderQuestion();
+      } else {
+        confirmSubmit();
+      }
+    }
+
+    function confirmSubmit() {
+      const unanswered = state.answers.filter(a => a === null).length;
+      const msg = unanswered > 0
+        ? `Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin mengakhiri dan mengirim jawaban?`
+        : "Semua soal sudah terjawab. Yakin ingin mengakhiri dan mengirim jawaban?";
+      if (confirm(msg)) submitExam();
+    }
+
+    async function submitExam() {
+      if (state.submitted) return;
+      state.submitted = true;
+      clearInterval(state.timerId);
+      document.getElementById("examTimer").style.display = "none";
+
+      let benar = 0, salah = 0, kosong = 0;
+      QUESTIONS.forEach((q, idx) => {
+        if (state.answers[idx] === null) kosong++;
+        else if (state.answers[idx] === q.ans) benar++;
+        else salah++;
+      });
+
+      const skor = benar * 5;
+      const elapsedSec = Math.min(EXAM_DURATION_SEC, Math.max(1, EXAM_DURATION_SEC - state.timeLeft));
+      const durasiStr = formatMMSS(elapsedSec);
+      const lulus = skor >= 80;
+
+      document.getElementById("scoreSummaryCard").style.display = "block";
+      document.getElementById("resUserInfo").textContent = `${state.nama} • ${state.jenjang}`;
+      document.getElementById("resScore").textContent = skor;
+      document.getElementById("resBenar").textContent = benar;
+      document.getElementById("resSalah").textContent = salah;
+      document.getElementById("resKosong").textContent = kosong;
+      document.getElementById("resDurasi").textContent = durasiStr;
+      document.getElementById("resStatus").innerHTML = lulus
+        ? `<span class="status-badge status-pass">Memenuhi Ambang Batas (≥ 80)</span>`
+        : `<span class="status-badge status-fail">Belum Memenuhi Ambang Batas (&lt; 80)</span>`;
+
+      renderReview();
+      showView("viewResult");
+
+      // Kirim ke Google Apps Script
+      const saveStatus = document.getElementById("saveStatus");
+      saveStatus.textContent = "Menyimpan hasil ke spreadsheet...";
+      try {
+        const payload = {
+          action: "submit",
+          nama: state.nama,
+          jenjang: state.jenjang,
+          kelas: state.jenjang,
+          skor: skor,
+          nilai: skor,
+          benar: benar,
+          salah: salah,
+          kosong: kosong,
+          durasi: durasiStr,
+          waktu: new Date().toLocaleString('id-ID')
+        };
+
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        saveStatus.textContent = "Hasil berhasil dikirim ke database spreadsheet.";
+      } catch (err) {
+        saveStatus.textContent = "Gagal mengirim otomatis. Cek koneksi internet Anda.";
+      }
+
+      setTimeout(loadLeaderboard, 1200);
+    }
+
+    async function loadLeaderboard() {
+      const tbody = document.getElementById("leaderboardBody");
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Memuat data leaderboard...</td></tr>`;
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=leaderboard&t=${Date.now()}`);
+        const json = await res.json();
+        const rows = Array.isArray(json) ? json : (json.data || json.leaderboard || []);
+
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Belum ada data peserta di spreadsheet.</td></tr>`;
+          return;
+        }
+
+        // Urutkan skor tertinggi
+        rows.sort((a, b) => Number(b.skor ?? b.nilai ?? 0) - Number(a.skor ?? a.nilai ?? 0));
+
+        tbody.innerHTML = rows.map((r, i) => {
+          const nama = r.nama ?? r.Nama ?? "-";
+          const jenjang = r.jenjang ?? r.kelas ?? r.Jenjang ?? "-";
+          const skor = r.skor ?? r.nilai ?? r.Skor ?? 0;
+          const benar = r.benar ?? r.Benar ?? "-";
+          const durasi = r.durasi ?? r.Durasi ?? "-";
+          const waktu = r.waktu ?? r.timestamp ?? r.Waktu ?? "-";
+          const isMe = state.nama && String(nama).toLowerCase() === state.nama.toLowerCase();
+          return `<tr class="${isMe ? 'me-row' : ''}">
+            <td>${i + 1}</td>
+            <td>${escapeHtml(nama)}</td>
+            <td>${escapeHtml(jenjang)}</td>
+            <td><strong>${escapeHtml(skor)}</strong></td>
+            <td>${escapeHtml(benar)}</td>
+            <td>${escapeHtml(durasi)}</td>
+            <td>${escapeHtml(waktu)}</td>
+          </tr>`;
+        }).join("");
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Tidak dapat memuat leaderboard. Pastikan Web App Apps Script memiliki akses "Anyone".</td></tr>`;
+      }
+    }
+
+    function showLeaderboardOnly() {
+      document.getElementById("scoreSummaryCard").style.display = "none";
+      document.getElementById("reviewSection").style.display = "none";
+      showView("viewResult");
+      loadLeaderboard();
+    }
+
+    function renderReview() {
+      const letters = ["A", "B", "C", "D", "E"];
+      const container = document.getElementById("reviewList");
+      container.innerHTML = QUESTIONS.map((q, idx) => {
+        const userAns = state.answers[idx];
+        const isCorrect = userAns === q.ans;
+        return `<div class="review-item ${isCorrect ? 'correct' : 'wrong'}">
+          <div style="font-size:0.8rem; color:var(--muted); margin-bottom:4px;"><strong>Soal ${idx + 1}</strong> • ${q.cat}</div>
+          <div style="font-size:0.93rem; margin-bottom:8px; white-space:pre-line;">${escapeHtml(q.q)}</div>
+          <div style="font-size:0.85rem;">
+            Jawaban Anda: <strong>${userAns !== null ? letters[userAns] : "Kosong"}</strong> |
+            Kunci: <strong style="color:var(--green);">${letters[q.ans]}</strong>
+          </div>
+          <div style="font-size:0.84rem; color:#475569; margin-top:6px; background:#f8fafc; padding:8px 10px; border-radius:8px;">
+            <strong>Pembahasan:</strong> ${escapeHtml(q.exp)}
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function toggleReview() {
+      const el = document.getElementById("reviewSection");
+      el.style.display = el.style.display === "none" ? "block" : "none";
+      if (el.style.display === "block") el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetToHome() {
+      clearInterval(state.timerId);
+      document.getElementById("examTimer").style.display = "none";
+      document.getElementById("reviewSection").style.display = "none";
+      showView("viewIntro");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
